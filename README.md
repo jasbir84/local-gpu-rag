@@ -175,4 +175,4 @@ The full setup, a guided learning path, configuration and troubleshooting are in
 
 ## License
 
-The code is provided as-is for learning. The vendor documents are copyrighted by NVIDIA and AMD and are downloaded from their sites, not redistributed.
+The code is released under the [MIT License](LICENSE). The license covers this repository's code only. The vendor documents are copyrighted by NVIDIA and AMD and are downloaded from their sites, not redistributed.
