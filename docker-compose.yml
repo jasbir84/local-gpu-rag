@@ -1,0 +1,43 @@
+name: local-rag
+
+# Secrets come from .env (git-ignored). Create it with: python3 scripts/init_env.py
+# config/s3.json is generated from .env by the same script.
+
+services:
+  s3:
+    image: chrislusf/seaweedfs:latest
+    command: server -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -master.volumeSizeLimitMB=1024
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - s3-data:/data
+      - ./config/s3.json:/etc/seaweedfs/s3.json:ro
+    mem_limit: 1g
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    mem_limit: 1500m
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD missing - run python3 scripts/init_env.py}
+      POSTGRES_DB: ${POSTGRES_DB:-rag}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  s3-data:
+  qdrant-data:
+  pg-data:

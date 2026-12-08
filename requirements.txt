@@ -1,0 +1,18 @@
+# Install with:  uv pip install --python .venv/bin/python -c constraints.txt -r requirements.txt
+fastapi
+uvicorn[standard]
+python-multipart
+qdrant-client
+minio
+psycopg[binary]
+ollama
+fastembed
+docling
+sentence-transformers
+transformers
+presidio-analyzer
+presidio-anonymizer
+ragas
+streamlit
+pandas
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

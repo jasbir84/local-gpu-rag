@@ -1,0 +1,19 @@
+# Secrets: generated locally by scripts/init_env.py
+.env
+.env.*
+!.env.example
+config/s3.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded vendor documents (copyrighted; fetched by scripts/load_corpus.py)
+corpus/*
+!corpus/manifest.json
+
+# Logs and local artifacts
+*.log
+.DS_Store
+.streamlit/secrets.toml
